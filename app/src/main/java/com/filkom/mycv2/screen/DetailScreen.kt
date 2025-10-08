@@ -9,18 +9,27 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 
 @Composable
-fun DetailScreen(navController: NavController) {
-    Box(
-        modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
-    ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(text = "Halaman Detail", style = MaterialTheme.typography.headlineMedium)
-            Spacer(modifier = Modifier.height(16.dp))
-            Text(text = "Selamat datang di halaman detail!")
-            Spacer(modifier = Modifier.height(24.dp))
+fun DetailScreen(navController: NavController, nama: String, nim: String, email: String, alamat: String) {
+    Surface(modifier = Modifier.fillMaxSize()) {
+        Column(
+            modifier = Modifier
+                .padding(16.dp)
+                .fillMaxSize(),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.Start
+        ) {
+            Text("Halaman Detail", style = MaterialTheme.typography.headlineMedium)
+            Spacer(modifier = Modifier.height(20.dp))
+
+            Text("Nama   : $nama")
+            Text("NIM    : $nim")
+            Text("Email  : $email")
+            Text("Alamat : $alamat")
+
+            Spacer(modifier = Modifier.height(30.dp))
+
             Button(onClick = { navController.navigate("daftar") }) {
-                Text("Daftar")
+                Text("Daftar Lagi")
             }
         }
     }

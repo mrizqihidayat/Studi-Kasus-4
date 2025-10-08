@@ -4,9 +4,9 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.material3.*
-import androidx.compose.runtime.*
-import androidx.navigation.NavHostController
-import androidx.navigation.compose.*
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 import com.filkom.mycv2.ui.theme.MyCV2Theme
 
 class MainActivity : ComponentActivity() {
@@ -15,17 +15,18 @@ class MainActivity : ComponentActivity() {
         setContent {
             MyCV2Theme {
                 val navController = rememberNavController()
-                AppNavHost(navController)
+                NavHost(navController = navController, startDestination = "login") {
+                    composable("login") { LoginScreen(navController) }
+                    composable("daftar") { DaftarScreen(navController) }
+                    composable("detail/{nama}/{nim}/{email}/{alamat}") { backStackEntry ->
+                        val nama = backStackEntry.arguments?.getString("nama") ?: "-"
+                        val nim = backStackEntry.arguments?.getString("nim") ?: "-"
+                        val email = backStackEntry.arguments?.getString("email") ?: "-"
+                        val alamat = backStackEntry.arguments?.getString("alamat") ?: "-"
+                        DetailScreen(navController, nama, nim, email, alamat)
+                    }
+                }
             }
         }
-    }
-}
-
-@Composable
-fun AppNavHost(navController: NavHostController) {
-    NavHost(navController, startDestination = "login") {
-        composable("login") { LoginScreen(navController) }
-        composable("daftar") { DaftarScreen(navController) }
-        composable("detail") { DetailScreen(navController) }
     }
 }
